@@ -1,0 +1,48 @@
+Exercise 8. Text Processing
+Declare String phrase, cleaned, ch
+Declare Integer i, charCount, wordCount, length
+Declare Boolean inWord, isPalindrome
+ 
+Display "Enter a sentence or phrase: "
+Input phrase
+ 
+Set length = Length(phrase)
+Set charCount = 0
+Set wordCount = 0
+Set inWord = False
+Set cleaned = ""
+ 
+For i = 0 To length - 1
+   Set ch = Substring(phrase, i, 1)
+ 
+   If ch != " " Then
+      Set charCount = charCount + 1
+      If inWord == False Then
+         Set wordCount = wordCount + 1
+         Set inWord = True
+      End If
+      If IsLetter(ch) OR IsDigit(ch) Then
+         Set cleaned = cleaned + Lowercase(ch)
+      End If
+   Else
+      Set inWord = False
+   End If
+End For
+ 
+Set isPalindrome = True
+Set i = 0
+While i < Length(cleaned) / 2
+   If Substring(cleaned, i, 1) != Substring(cleaned, Length(cleaned) - 1 - i, 1) Then
+      Set isPalindrome = False
+   End If
+   Set i = i + 1
+End While
+ 
+Display "Characters (excluding spaces): ", charCount
+Display "Number of words: ", wordCount
+ 
+If isPalindrome Then
+   Display "Yes, the phrase is a palindrome."
+Else
+   Display "No, the phrase is not a palindrome."
+End If

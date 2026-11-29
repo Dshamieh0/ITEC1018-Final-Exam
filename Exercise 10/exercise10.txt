@@ -1,0 +1,66 @@
+Exercise 10. Menu-Driven Program
+Constant Real PI = 3.14159
+ 
+Module main()
+   Declare Integer choice
+ 
+   Set choice = 0
+   While choice != 4
+      Call displayMenu()
+      Input choice
+ 
+      While choice < 1 OR choice > 4
+         Display "Invalid choice. Please enter a number from 1 to 4: "
+         Input choice
+      End While
+ 
+      If choice == 1 Then
+         Call circleArea()
+      Else If choice == 2 Then
+         Call rectangleArea()
+      Else If choice == 3 Then
+         Call triangleArea()
+      Else
+         Display "Goodbye!"
+      End If
+   End While
+End Module
+ 
+Module displayMenu()
+   Display "---- Area Calculator ----"
+   Display "1. Circle"
+   Display "2. Rectangle"
+   Display "3. Triangle"
+   Display "4. Exit"
+   Display "Enter your choice (1-4): "
+End Module
+ 
+Module circleArea()
+   Declare Real radius, area
+   Display "Enter the radius: "
+   Input radius
+   Set area = PI * radius * radius
+   Display "Area of the circle: ", area formatted with 2 decimal places
+End Module
+ 
+Module rectangleArea()
+   Declare Real length, width, area
+   Display "Enter the length: "
+   Input length
+   Display "Enter the width: "
+   Input width
+   Set area = length * width
+   Display "Area of the rectangle: ", area formatted with 2 decimal places
+End Module
+ 
+Module triangleArea()
+   Declare Real base, height, area
+   Display "Enter the base: "
+   Input base
+   Display "Enter the height: "
+   Input height
+   Set area = 0.5 * base * height
+   Display "Area of the triangle: ", area formatted with 2 decimal places
+End Module
+ 
+Call main()

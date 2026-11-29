@@ -1,0 +1,57 @@
+Exercise 9. Object-Oriented Programming
+Class
+Class InventoryItem
+   Private String itemName
+   Private Integer quantity
+   Private Real price
+ 
+   Public Constructor InventoryItem(String name, Integer qty, Real cost)
+      Set itemName = name
+      Set quantity = qty
+      Set price = cost
+   End Constructor
+ 
+   Public Function String getItemName()
+      Return itemName
+   End Function
+ 
+   Public Function Integer getQuantity()
+      Return quantity
+   End Function
+ 
+   Public Function Real getPrice()
+      Return price
+   End Function
+ 
+   Public Module setQuantity(Integer qty)
+      Set quantity = qty
+   End Module
+ 
+   Public Function Real calculateValue()
+      Return quantity * price
+   End Function
+ 
+   Public Module displayItem()
+      Display "Item:     ", itemName
+      Display "Quantity: ", quantity
+      Display "Price:    $", price formatted with 2 decimal places
+      Display "Value:    $", calculateValue() formatted with 2 decimal places
+   End Module
+End Class
+
+Main Program
+Module main()
+   Declare InventoryItem item1 = New InventoryItem("Widget", 50, 2.75)
+   Declare InventoryItem item2 = New InventoryItem("Gadget", 20, 9.99)
+ 
+   Call item1.displayItem()
+   Call item2.displayItem()
+ 
+   Call item1.setQuantity(75)
+   Display "After updating the quantity of item 1:"
+   Call item1.displayItem()
+End Module
+ 
+Call main()
+Class Diagram
+ 

@@ -1,0 +1,27 @@
+Exercise 3. Repetition Structures
+Declare Integer numStudents, counter, countA
+Declare Real score, total, average
+ 
+Set total = 0
+Set countA = 0
+ 
+Display "Enter the number of students: "
+Input numStudents
+ 
+For counter = 1 To numStudents
+   Display "Enter the score for student ", counter, ": "
+   Input score
+   Set total = total + score
+   If score >= 90 Then
+      Set countA = countA + 1
+   End If
+End For
+ 
+If numStudents > 0 Then
+   Set average = total / numStudents
+Else
+   Set average = 0
+End If
+ 
+Display "Class average: ", average formatted with 2 decimal places
+Display "Students who scored 90 or above: ", countA

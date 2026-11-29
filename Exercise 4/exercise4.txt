@@ -1,0 +1,43 @@
+Exercise 4. Modules and Functions
+Module main()
+   Declare Real loanAmount, annualRate, payment
+   Declare Integer years
+ 
+   Call getLoanInfo(loanAmount, annualRate, years)
+   Set payment = calculatePayment(loanAmount, annualRate, years)
+   Call displayPayment(payment)
+End Module
+ 
+Module getLoanInfo(Real Ref loanAmount, Real Ref annualRate, Integer Ref years)
+   Display "Enter the loan amount: "
+   Input loanAmount
+   Display "Enter the annual interest rate (as a percent): "
+   Input annualRate
+   Display "Enter the number of years: "
+   Input years
+End Module
+ 
+Function Real calculatePayment(Real loanAmount, Real annualRate, Integer years)
+   Declare Real monthlyRate, payment, factor
+   Declare Integer numPayments
+ 
+   Set monthlyRate = (annualRate / 100) / 12
+   Set numPayments = years * 12
+ 
+   If monthlyRate == 0 Then
+      Set payment = loanAmount / numPayments
+   Else
+      Set factor = (1 + monthlyRate) ^ numPayments
+      Set payment = loanAmount * monthlyRate * factor / (factor - 1)
+   End If
+ 
+   Return payment
+End Function
+ 
+Module displayPayment(Real payment)
+   Display "Your monthly payment is $", payment formatted with 2 decimal places
+End Module
+ 
+Call main()
+Hierarchy Chart
+ 

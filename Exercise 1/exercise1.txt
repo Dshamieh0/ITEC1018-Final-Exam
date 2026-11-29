@@ -1,0 +1,17 @@
+Exercise 1. Input, Processing, and Output
+Constant Real TAX_RATE = 0.08
+Declare Integer numItems
+Declare Real pricePerItem, subtotal, salesTax, total
+ 
+Display "Enter the number of items: "
+Input numItems
+Display "Enter the price per item: "
+Input pricePerItem
+ 
+Set subtotal = numItems * pricePerItem
+Set salesTax = subtotal * TAX_RATE
+Set total = subtotal + salesTax
+ 
+Display "Subtotal:  $", subtotal formatted with 2 decimal places
+Display "Sales Tax: $", salesTax formatted with 2 decimal places
+Display "Total:     $", total formatted with 2 decimal places
